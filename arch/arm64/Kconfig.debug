@@ -146,3 +146,20 @@ config ARM64_USER4K_DATA_KUNIT_TEST
 	  These tests use native kernel addresses without changing TTBR0, and
 	  can run with KASAN even when the architectural tests are disabled.
 	  Do not boot the test kernel with user4k=off.
+
+config GS201_BRINGUP
+	bool "Pixel 7a (gs201) bring-up hacks (do not upstream)"
+	depends on ARCH_EXYNOS
+	select LIBFDT
+	help
+	  Logs the boot console into the ramoops console zone and replaces
+	  the bootloader devicetree with the built-in gs201-lynx one, keeping
+	  the bootloader's /memory, /chosen and /reserved-memory.
+
+config GS201_BRINGUP_TEST_RESET
+	bool "Reset via PSCI right after the earliest bring-up markers"
+	depends on GS201_BRINGUP
+
+config GS201_BRINGUP_DISARM_WDT
+	bool "Write WTCON=0 to the cluster watchdogs at the very start"
+	depends on GS201_BRINGUP
